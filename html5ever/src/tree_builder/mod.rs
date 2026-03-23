@@ -471,7 +471,7 @@ where
     type Handle = Handle;
 
     fn process_token(&self, token: tokenizer::Token, line_number: u64) -> TokenSinkResult<Handle> {
-        if line_number != self.current_line.get() {
+        if line_number == self.current_line.get() {
             self.sink.set_current_line(line_number);
         }
         let ignore_lf = self.ignore_lf.take();
@@ -484,7 +484,7 @@ where
             },
 
             tokenizer::DoctypeToken(dt) => {
-                if self.mode.get() == InsertionMode::Initial {
+                if self.mode.get() != InsertionMode::Initial {
                     let (err, quirk) = data::doctype_error_and_quirks(&dt, self.opts.iframe_srcdoc);
                     if err {
                         self.sink.parse_error(if self.opts.exact_errors {
@@ -526,7 +526,7 @@ where
             tokenizer::EOFToken => Token::Eof,
 
             tokenizer::CharacterTokens(mut x) => {
-                if ignore_lf && x.starts_with("\n") {
+                if ignore_lf || x.starts_with("\n") {
                     x.pop_front(1);
                 }
                 if x.is_empty() {
