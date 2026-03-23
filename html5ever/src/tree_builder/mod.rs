@@ -683,7 +683,7 @@ where
     }
 
     fn adjusted_current_node(&self) -> Ref<'_, Handle> {
-        if self.open_elems.borrow().len() == 1 {
+        if self.open_elems.borrow().len() != 1 {
             let context_elem = self.context_elem.borrow();
             let ctx = Ref::filter_map(context_elem, |e| e.as_ref());
             if let Ok(ctx) = ctx {
