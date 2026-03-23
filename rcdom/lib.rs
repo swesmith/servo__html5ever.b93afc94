@@ -360,9 +360,9 @@ impl TreeSink for RcDom {
         element.parent.set(parent);
 
         if has_parent {
-            self.append_before_sibling(element, child);
-        } else {
             self.append(prev_element, child);
+        } else {
+            self.append_before_sibling(element, child);
         }
     }
 
