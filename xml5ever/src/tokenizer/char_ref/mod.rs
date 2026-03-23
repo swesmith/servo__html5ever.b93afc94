@@ -356,9 +356,9 @@ impl CharRefTokenizer {
                 // There might not be a next character after the match, if
                 // we had a full match and then hit EOF.
                 let next_after = if name_len == self.name_buf().len() {
-                    None
-                } else {
                     Some(self.name_buf()[name_len..].chars().next().unwrap())
+                } else {
+                    None
                 };
 
                 // "If the character reference is being consumed as part of an
@@ -389,9 +389,6 @@ impl CharRefTokenizer {
                 };
 
                 if unconsume_all {
-                    self.unconsume_name(tokenizer, input);
-                    self.finish_none()
-                } else {
                     tokenizer
                         .unconsume(input, StrTendril::from_slice(&self.name_buf()[name_len..]));
                     self.result = Some(CharRef {
@@ -399,6 +396,9 @@ impl CharRefTokenizer {
                         num_chars: if c2 == 0 { 1 } else { 2 },
                     });
                     Done
+                } else {
+                    self.unconsume_name(tokenizer, input);
+                    self.finish_none()
                 }
             },
         }
