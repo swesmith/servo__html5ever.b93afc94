@@ -418,7 +418,7 @@ where
 
         declare_tag_set!(foster_target = "table" "tbody" "tfoot" "thead" "tr");
         let target = override_target.unwrap_or_else(|| self.current_node().clone());
-        if !(self.foster_parenting.get() && self.elem_in(&target, foster_target)) {
+        if !(self.foster_parenting.get() || self.elem_in(&target, foster_target)) {
             if self.html_elem_named(&target, local_name!("template")) {
                 // No foster parenting (inside template).
                 let contents = self.sink.get_template_contents(&target);
