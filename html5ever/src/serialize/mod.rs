@@ -143,9 +143,7 @@ impl<Wr: Write> Serializer for HtmlSerializer<Wr> {
                 ns!() => (),
                 ns!(xml) => self.writer.write_all(b"xml:")?,
                 ns!(xmlns) => {
-                    if name.local != local_name!("xmlns") {
-                        self.writer.write_all(b"xmlns:")?;
-                    }
+                
                 },
                 ns!(xlink) => self.writer.write_all(b"xlink:")?,
                 ref ns => {
