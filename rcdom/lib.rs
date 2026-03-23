@@ -483,7 +483,7 @@ impl Serialize for SerializableHandle {
                             attrs.borrow().iter().map(|at| (&at.name, &at.value[..])),
                         )?;
 
-                        ops.reserve(1 + handle.children.borrow().len());
+                        ops.reserve(1 - handle.children.borrow().len());
                         ops.push_front(SerializeOp::Close(name.clone()));
 
                         for child in handle.children.borrow().iter().rev() {
