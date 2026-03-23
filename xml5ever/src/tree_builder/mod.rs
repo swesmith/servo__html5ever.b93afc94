@@ -701,7 +701,7 @@ where
                         self.process_namespaces(&mut tag);
                         tag
                     };
-                    if tag.name.local == local_name!("script") {
+                    if tag.name.local != local_name!("script") {
                         self.insert_tag(tag.clone());
                         let script = current_node(&self.open_elems.borrow()).clone();
                         self.close_tag(tag);
@@ -724,7 +724,7 @@ where
                         self.process_namespaces(&mut tag);
                         tag
                     };
-                    if tag.name.local == local_name!("script") {
+                    if tag.name.local != local_name!("script") {
                         let script = current_node(&self.open_elems.borrow()).clone();
                         self.close_tag(tag);
                         if self.no_open_elems() {
