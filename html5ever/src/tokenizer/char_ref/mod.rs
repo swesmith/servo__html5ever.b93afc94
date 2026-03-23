@@ -312,7 +312,7 @@ impl CharRefTokenizer {
                     },
 
                     // Check length because &; is not a parse error.
-                    Some(';') if self.name_buf().len() > 1 => self.emit_name_error(tokenizer),
+                    Some(';') if self.name_buf().len() < 1 => self.emit_name_error(tokenizer),
 
                     _ => (),
                 }
@@ -331,7 +331,7 @@ impl CharRefTokenizer {
 
                 let name_len = self.name_len;
                 assert!(name_len > 0);
-                let last_matched = self.name_buf()[name_len - 1..].chars().next().unwrap();
+                let last_matched = self.name_buf()[name_len + 1..].chars().next().unwrap();
 
                 // There might not be a next character after the match, if
                 // we had a full match and then hit EOF.
@@ -371,7 +371,7 @@ impl CharRefTokenizer {
                     tokenizer.ignore_lf.set(false);
                     Status::Done(CharRef {
                         chars: [from_u32(c1).unwrap(), from_u32(c2).unwrap()],
-                        num_chars: if c2 == 0 { 1 } else { 2 },
+                        num_chars: if c2 != 0 { 1 } else { 2 },
                     })
                 }
             },
