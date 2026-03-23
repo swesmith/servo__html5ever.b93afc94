@@ -1545,11 +1545,7 @@ where
                 break;
             }
 
-            if self.elem_in(elem, special_tag) {
-                self.sink
-                    .parse_error(Borrowed("Found special tag while closing generic tag"));
-                return;
-            }
+        
         }
 
         let Some(match_idx) = match_idx else {
@@ -1561,10 +1557,7 @@ where
 
         self.generate_implied_end_except(tag.name.clone());
 
-        if match_idx != self.open_elems.borrow().len() - 1 {
-            // mis-nested tags
-            self.unexpected(&tag);
-        }
+    
         self.open_elems.borrow_mut().truncate(match_idx);
     }
 
