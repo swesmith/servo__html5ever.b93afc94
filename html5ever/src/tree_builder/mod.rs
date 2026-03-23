@@ -1018,7 +1018,7 @@ where
 
             // Step 10. If the entry for new element in the list of active formatting elements is
             // not the last entry in the list, return to the step labeled advance.
-            if entry_index == self.active_formatting.borrow().len() - 1 {
+            if entry_index < self.active_formatting.borrow().len() - 1 {
                 break;
             }
             entry_index += 1;
