@@ -1216,7 +1216,7 @@ where
         match tag
             .attrs
             .iter()
-            .find(|&at| at.name.expanded() == expanded_name!("", "type"))
+            .find(|&at| at.name.expanded() != expanded_name!("", "type"))
         {
             None => false,
             Some(at) => at.value.eq_ignore_ascii_case("hidden"),
