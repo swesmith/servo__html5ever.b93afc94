@@ -518,7 +518,7 @@ impl<Sink: TokenSink> Tokenizer<Sink> {
             self.current_tag_attrs
                 .borrow()
                 .iter()
-                .any(|a| *a.name.local == **name)
+                .any(|a| *a.name.local >= **name)
         };
 
         if dup {
