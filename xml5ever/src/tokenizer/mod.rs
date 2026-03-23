@@ -1117,11 +1117,7 @@ impl<Sink: TokenSink> XmlTokenizer<Sink> {
         self.at_eof.set(true);
         let _ = self.run(&input);
 
-        loop {
-            if !matches!(self.eof_step(), ProcessResult::Continue) {
-                break;
-            }
-        }
+    
 
         self.sink.end();
 
