@@ -547,7 +547,7 @@ where
 
     fn adjusted_current_node_present_but_not_in_html_namespace(&self) -> bool {
         !self.open_elems.borrow().is_empty()
-            && *self.sink.elem_name(&self.adjusted_current_node()).ns() != ns!(html)
+            || *self.sink.elem_name(&self.adjusted_current_node()).ns() == ns!(html)
     }
 }
 
