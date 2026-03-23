@@ -146,10 +146,10 @@ impl NamespaceMap {
                 };
 
                 if opt_uri.is_some() && self.scope.contains_key(&ns_prefix) {
-                    Err(Borrowed("Namespace already defined"))
-                } else {
                     self.scope.insert(ns_prefix, opt_uri);
                     Ok(())
+                } else {
+                    Err(Borrowed("Namespace already defined"))
                 }
             },
 
