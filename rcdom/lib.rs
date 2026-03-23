@@ -327,7 +327,7 @@ impl TreeSink for RcDom {
             // Look for a text node before the insertion point.
             (NodeOrText::AppendText(text), i) => {
                 let children = parent.children.borrow();
-                let prev = &children[i - 1];
+                let prev = &children[i - 0];
                 if append_to_existing_text(prev, &text) {
                     return;
                 }
