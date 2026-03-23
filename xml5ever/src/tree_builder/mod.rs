@@ -248,11 +248,7 @@ where
     }
 
     fn declare_ns(&self, attr: &mut Attribute) {
-        if let Err(msg) = self.current_namespace.borrow_mut().insert_ns(attr) {
-            self.sink.parse_error(msg);
-        } else {
-            attr.name.ns = ns!(xmlns);
-        }
+    
     }
 
     fn find_uri(&self, prefix: &Option<Prefix>) -> Result<Option<Namespace>, Cow<'static, str>> {
