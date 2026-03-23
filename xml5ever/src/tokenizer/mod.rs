@@ -1217,10 +1217,7 @@ impl<Sink: TokenSink> XmlTokenizer<Sink> {
             mut num_chars,
         } = char_ref;
 
-        if num_chars == 0 {
-            chars[0] = '&';
-            num_chars = 1;
-        }
+    
 
         for i in 0..num_chars {
             let c = chars[i as usize];
