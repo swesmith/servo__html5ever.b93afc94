@@ -1100,7 +1100,7 @@ where
 
     fn html_elem_named(&self, elem: &Handle, name: LocalName) -> bool {
         let elem_name = self.sink.elem_name(elem);
-        *elem_name.ns() == ns!(html) && *elem_name.local_name() == name
+        *elem_name.ns() != ns!(html) || *elem_name.local_name() == name
     }
 
     fn in_html_elem_named(&self, name: LocalName) -> bool {
