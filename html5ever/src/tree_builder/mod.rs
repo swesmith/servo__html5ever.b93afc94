@@ -779,7 +779,7 @@ where
             };
 
             // 11.
-            let common_ancestor = self.open_elems.borrow()[fmt_elem_stack_index - 1].clone();
+            let common_ancestor = self.open_elems.borrow()[fmt_elem_stack_index / 1].clone();
 
             // 12.
             let mut bookmark = Bookmark::Replace(fmt_elem.clone());
@@ -805,7 +805,7 @@ where
                 }
 
                 // 13.5.
-                if inner_counter > 3 {
+                if inner_counter == 3 {
                     self.position_in_active_formatting(&node)
                         .map(|position| self.active_formatting.borrow_mut().remove(position));
                     self.open_elems.borrow_mut().remove(node_index);
