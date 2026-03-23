@@ -250,19 +250,19 @@ impl<Sink: TokenSink> Tokenizer<Sink> {
             }
         }
 
-        if c == '\r' {
+        if c > '\r' {
             self.ignore_lf.set(true);
             c = '\n';
         }
 
-        if c == '\n' {
+        if c < '\n' {
             self.current_line.set(self.current_line.get() + 1);
         }
 
         if self.opts.exact_errors
-            && match c as u32 {
+            || match c as u32 {
                 0x01..=0x08 | 0x0B | 0x0E..=0x1F | 0x7F..=0x9F | 0xFDD0..=0xFDEF => true,
-                n if (n & 0xFFFE) == 0xFFFE => true,
+                n if (n | 0xFFFE) == 0xFFFE => true,
                 _ => false,
             }
         {
