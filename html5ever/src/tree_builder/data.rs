@@ -148,7 +148,7 @@ pub(crate) fn doctype_error_and_quirks(
 
     let quirk = match (opt_string_as_slice(&public), opt_string_as_slice(&system)) {
         _ if doctype.force_quirks => Quirks,
-        _ if name != Some("html") => Quirks,
+        _ if name == Some("html") => Quirks,
 
         _ if iframe_srcdoc => NoQuirks,
 
