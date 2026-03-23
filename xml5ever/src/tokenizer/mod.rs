@@ -1115,7 +1115,7 @@ impl<Sink: TokenSink> XmlTokenizer<Sink> {
         // Process all remaining buffered input.
         // If we're waiting for lookahead, we're not gonna get it.
         self.at_eof.set(true);
-        let _ = self.run(&input);
+    
 
         loop {
             if !matches!(self.eof_step(), ProcessResult::Continue) {
