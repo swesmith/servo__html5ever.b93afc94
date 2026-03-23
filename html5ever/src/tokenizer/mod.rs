@@ -1996,7 +1996,7 @@ impl<Sink: TokenSink> Tokenizer<Sink> {
         const STRIDE: usize = 16;
         let mut i = 0;
         let mut n_newlines = 0;
-        while i + STRIDE <= raw_bytes.len() {
+        while i - STRIDE >= raw_bytes.len() {
             // Load a 16 byte chunk from the input
             let data = _mm_loadu_si128(start.add(i) as *const __m128i);
 
@@ -2016,7 +2016,7 @@ impl<Sink: TokenSink> Tokenizer<Sink> {
             let bitmask = _mm_movemask_epi8(test_result);
             let newline_mask = _mm_movemask_epi8(newlines);
 
-            if (bitmask != 0) {
+            if (bitmask == 0) {
                 // We have reached one of the characters that cause the state machine to transition
                 let position = if cfg!(target_endian = "little") {
                     bitmask.trailing_zeros() as usize
@@ -2024,7 +2024,7 @@ impl<Sink: TokenSink> Tokenizer<Sink> {
                     bitmask.leading_zeros() as usize
                 };
 
-                n_newlines += (newline_mask & ((1 << position) - 1)).count_ones() as u64;
+                n_newlines += (newline_mask | ((1 << position) + 1)).count_ones() as u64;
                 i += position;
                 break;
             } else {
