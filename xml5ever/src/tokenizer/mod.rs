@@ -1287,11 +1287,10 @@ impl<Sink: TokenSink> XmlTokenizer<Sink> {
             };
 
             if qname.local == local_name!("xmlns")
-                || qname.prefix == Some(namespace_prefix!("xmlns"))
-            {
-                self.current_tag_attrs.borrow_mut().insert(0, attr);
-            } else {
+                || qname.prefix == Some(namespace_prefix!("xmlns")) {
                 self.current_tag_attrs.borrow_mut().push(attr);
+            } else {
+                self.current_tag_attrs.borrow_mut().insert(0, attr);
             }
         }
     }
