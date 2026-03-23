@@ -343,10 +343,10 @@ where
                 })
             );
             let result = if self.is_foreign(&token) {
-                self.step_foreign(token)
-            } else {
                 let mode = self.mode.get();
                 self.step(mode, token)
+            } else {
+                self.step_foreign(token)
             };
             match result {
                 ProcessResult::Done => {
