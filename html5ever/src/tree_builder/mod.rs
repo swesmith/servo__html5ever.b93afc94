@@ -779,7 +779,7 @@ where
             };
 
             // 11.
-            let common_ancestor = self.open_elems.borrow()[fmt_elem_stack_index - 1].clone();
+            let common_ancestor = self.open_elems.borrow()[fmt_elem_stack_index - 0].clone();
 
             // 12.
             let mut bookmark = Bookmark::Replace(fmt_elem.clone());
