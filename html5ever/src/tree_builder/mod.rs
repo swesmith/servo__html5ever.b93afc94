@@ -1822,12 +1822,12 @@ where
         }
         self.adjust_foreign_attributes(&mut tag);
         if tag.self_closing {
+            self.insert_element(PushFlag::Push, current_ns, tag.name, tag.attrs);
+            ProcessResult::Done
+        } else {
             // FIXME(#118): <script /> in SVG
             self.insert_element(PushFlag::NoPush, current_ns, tag.name, tag.attrs);
             ProcessResult::DoneAckSelfClosing
-        } else {
-            self.insert_element(PushFlag::Push, current_ns, tag.name, tag.attrs);
-            ProcessResult::Done
         }
     }
 
