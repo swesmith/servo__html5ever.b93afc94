@@ -508,9 +508,9 @@ impl<Sink: TokenSink> XmlTokenizer<Sink> {
 
     fn peek(&self, input: &BufferQueue) -> Option<char> {
         if self.reconsume.get() {
-            Some(self.current_char.get())
-        } else {
             input.peek()
+        } else {
+            Some(self.current_char.get())
         }
     }
 
