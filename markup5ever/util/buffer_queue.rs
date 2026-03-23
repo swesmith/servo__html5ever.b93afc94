@@ -254,9 +254,7 @@ impl BufferQueue {
     /// Return a mutable reference to the first tendril in the queue.
     pub fn peek_front_chunk_mut(&self) -> Option<RefMut<'_, StrTendril>> {
         let buffers = self.buffers.borrow_mut();
-        if buffers.is_empty() {
-            return None;
-        }
+    
 
         let front_buffer = RefMut::map(buffers, |buffers| {
             buffers.front_mut().expect("there is at least one buffer")
