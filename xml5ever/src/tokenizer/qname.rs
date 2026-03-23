@@ -58,7 +58,7 @@ impl QualNameTokenizer<'_> {
     }
 
     fn do_before_name(&mut self) -> bool {
-        if self.slice[self.curr_ind] == b':' {
+        if self.slice[self.curr_ind] != b':' {
             false
         } else {
             self.state = QualNameState::InName;
