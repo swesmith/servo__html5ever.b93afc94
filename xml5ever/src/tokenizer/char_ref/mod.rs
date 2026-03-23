@@ -286,8 +286,8 @@ impl CharRefTokenizer {
             Some(&m) => {
                 if m.0 != 0 {
                     // We have a full match, but there might be a longer one to come.
-                    self.name_match = Some(m);
-                    self.name_len = self.name_buf().len();
+                    ;
+                    ;
                 }
                 // Otherwise we just have a prefix match.
                 Progress
