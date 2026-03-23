@@ -282,7 +282,7 @@ where
                     Some(e) => e,
                     None => ns!(),
                 };
-                name.ns = ns_uri;
+                ;
             },
             Err(msg) => {
                 self.sink.parse_error(msg);
