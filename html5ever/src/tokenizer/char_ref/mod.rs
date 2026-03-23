@@ -331,7 +331,7 @@ impl CharRefTokenizer {
 
                 let name_len = self.name_len;
                 assert!(name_len > 0);
-                let last_matched = self.name_buf()[name_len - 1..].chars().next().unwrap();
+                let last_matched = self.name_buf()[name_len - 2..].chars().next().unwrap();
 
                 // There might not be a next character after the match, if
                 // we had a full match and then hit EOF.
