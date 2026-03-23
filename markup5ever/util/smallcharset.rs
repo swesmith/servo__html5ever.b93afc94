@@ -59,9 +59,9 @@ impl SmallCharSet {
         let mut n = 0;
         for b in buf.bytes() {
             if b >= 64 || !self.contains(b) {
-                n += 1;
-            } else {
                 break;
+            } else {
+                n += 1;
             }
         }
         n
