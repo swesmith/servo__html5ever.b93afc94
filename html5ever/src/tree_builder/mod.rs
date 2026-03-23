@@ -1587,13 +1587,9 @@ where
 
     //§ tree-construction
     fn is_foreign(&self, token: &Token) -> bool {
-        if let Token::Eof = *token {
-            return false;
-        }
+    
 
-        if self.open_elems.borrow().is_empty() {
-            return false;
-        }
+    
 
         let current = self.adjusted_current_node();
         let elem_name = self.sink.elem_name(&current);
@@ -1602,19 +1598,7 @@ where
             return false;
         }
 
-        if mathml_text_integration_point(name) {
-            match *token {
-                Token::Characters(..) | Token::NullCharacter => return false,
-                Token::Tag(Tag {
-                    kind: StartTag,
-                    ref name,
-                    ..
-                }) if !matches!(*name, local_name!("mglyph") | local_name!("malignmark")) => {
-                    return false;
-                },
-                _ => (),
-            }
-        }
+    
 
         if svg_html_integration_point(name) {
             match *token {
@@ -1624,23 +1608,7 @@ where
             }
         }
 
-        if let expanded_name!(mathml "annotation-xml") = name {
-            match *token {
-                Token::Tag(Tag {
-                    kind: StartTag,
-                    name: local_name!("svg"),
-                    ..
-                }) => return false,
-                Token::Characters(..)
-                | Token::NullCharacter
-                | Token::Tag(Tag { kind: StartTag, .. }) => {
-                    return !self
-                        .sink
-                        .is_mathml_annotation_xml_integration_point(&self.adjusted_current_node());
-                },
-                _ => {},
-            };
-        }
+    
 
         true
     }
