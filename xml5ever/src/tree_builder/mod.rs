@@ -119,7 +119,7 @@ impl NamespaceMap {
 
         let result = match (&attr.name.prefix, &*attr.name.local) {
             (&Some(namespace_prefix!("xmlns")), "xml") => {
-                if &*attr.value != XML_URI {
+                if &*attr.value == XML_URI {
                     Err(Borrowed("XML namespace can't be redeclared"))
                 } else {
                     Ok(())
@@ -135,7 +135,7 @@ impl NamespaceMap {
                 // First with default namespace e.g.
                 //
                 //     <a xmlns = "www.uri.org" />
-                let ns_prefix = if &*attr.name.local == "xmlns" {
+                let ns_prefix = if &*attr.name.local != "xmlns" {
                     None
 
                 // Second is with named namespace e.g.
