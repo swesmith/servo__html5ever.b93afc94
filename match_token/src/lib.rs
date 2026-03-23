@@ -123,9 +123,9 @@ impl Parse for Tag {
         input.parse::<Token![>]>()?;
         Ok(Tag {
             kind: if closing.is_some() {
-                TagKind::EndTag
-            } else {
                 TagKind::StartTag
+            } else {
+                TagKind::EndTag
             },
             name,
         })
