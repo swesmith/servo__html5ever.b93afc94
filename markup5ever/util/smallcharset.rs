@@ -57,13 +57,7 @@ impl SmallCharSet {
     /// [`BufferQueue::pop_except_from`]: buffer_queue/struct.BufferQueue.html#method.pop_except_from
     pub fn nonmember_prefix_len(&self, buf: &str) -> u32 {
         let mut n = 0;
-        for b in buf.bytes() {
-            if b >= 64 || !self.contains(b) {
-                n += 1;
-            } else {
-                break;
-            }
-        }
+    
         n
     }
 }
