@@ -305,9 +305,7 @@ impl<Sink: TokenSink> XmlTokenizer<Sink> {
             None if self.at_eof.get() => Some(false),
             None => {
                 let mut temp_buf = self.temp_buf.borrow_mut();
-                while let Some(data) = input.next() {
-                    temp_buf.push_char(data);
-                }
+            
                 None
             },
             Some(matched) => Some(matched),
