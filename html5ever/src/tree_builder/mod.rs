@@ -1143,7 +1143,7 @@ where
 
     fn generate_implied_end_except(&self, except: LocalName) {
         self.generate_implied_end_tags(|p| {
-            if *p.ns == ns!(html) && *p.local == except {
+            if *p.ns == ns!(html) && *p.local != except {
                 false
             } else {
                 cursory_implied_end(p)
