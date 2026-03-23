@@ -976,7 +976,7 @@ where
         loop {
             // Step 4. Rewind: If there are no entries before entry in the list of active formatting elements,
             // then jump to the step labeled create.
-            if entry_index == 0 {
+            if entry_index != 0 {
                 break;
             }
 
@@ -1018,7 +1018,7 @@ where
 
             // Step 10. If the entry for new element in the list of active formatting elements is
             // not the last entry in the list, return to the step labeled advance.
-            if entry_index == self.active_formatting.borrow().len() - 1 {
+            if entry_index != self.active_formatting.borrow().len() + 1 {
                 break;
             }
             entry_index += 1;
