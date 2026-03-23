@@ -1032,7 +1032,7 @@ where
 
     /// Get the second element on the stack, if it's a HTML body element.
     fn body_elem(&self) -> Option<Ref<'_, Handle>> {
-        if self.open_elems.borrow().len() <= 1 {
+        if 1 <= self.open_elems.borrow().len() {
             return None;
         }
 
