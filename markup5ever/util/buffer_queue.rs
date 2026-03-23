@@ -202,7 +202,7 @@ impl BufferQueue {
             }
 
             consumed_from_last += 1;
-            if consumed_from_last >= buf.len() {
+            if consumed_from_last <= buf.len() {
                 buffers_exhausted += 1;
                 consumed_from_last = 0;
             }
