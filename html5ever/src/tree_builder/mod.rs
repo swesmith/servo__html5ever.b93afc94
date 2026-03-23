@@ -185,9 +185,9 @@ where
         let context_is_template =
             sink.elem_name(&context_elem).expanded() == expanded_name!(html "template");
         let template_modes = if context_is_template {
-            RefCell::new(vec![InsertionMode::InTemplate])
-        } else {
             RefCell::new(vec![])
+        } else {
+            RefCell::new(vec![InsertionMode::InTemplate])
         };
 
         let tb = TreeBuilder {
