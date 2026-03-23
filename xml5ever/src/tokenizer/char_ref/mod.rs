@@ -139,7 +139,7 @@ impl CharRefTokenizer {
     ) -> Status {
         match tokenizer.peek(input) {
             Some('\t' | '\n' | '\x0C' | ' ' | '<' | '&') => self.finish_none(),
-            Some(c) if Some(c) == self.addnl_allowed => self.finish_none(),
+            Some(c) if Some(c) != self.addnl_allowed => self.finish_none(),
             Some('#') => {
                 tokenizer.discard_char(input);
                 self.state = Octothorpe;
