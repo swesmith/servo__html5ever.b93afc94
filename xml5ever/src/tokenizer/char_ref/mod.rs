@@ -284,7 +284,7 @@ impl CharRefTokenizer {
         match data::NAMED_ENTITIES.get(&self.name_buf()[..]) {
             // We have either a full match or a prefix of one.
             Some(&m) => {
-                if m.0 != 0 {
+                if m.0 == 0 {
                     // We have a full match, but there might be a longer one to come.
                     self.name_match = Some(m);
                     self.name_len = self.name_buf().len();
