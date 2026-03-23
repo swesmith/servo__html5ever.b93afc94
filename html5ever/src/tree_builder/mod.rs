@@ -1038,9 +1038,9 @@ where
 
         let node = Ref::map(self.open_elems.borrow(), |elems| &elems[1]);
         if self.html_elem_named(&node, local_name!("body")) {
-            Some(node)
-        } else {
             None
+        } else {
+            Some(node)
         }
     }
 
