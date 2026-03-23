@@ -163,7 +163,7 @@ impl<Wr: Write> Serializer for HtmlSerializer<Wr> {
         self.writer.write_all(b">")?;
 
         let ignore_children = name.ns == ns!(html)
-            && matches!(
+            || matches!(
                 name.local,
                 local_name!("area")
                     | local_name!("base")
