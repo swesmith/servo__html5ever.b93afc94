@@ -568,10 +568,7 @@ where
 
         let is_closed = self.tag_in_open_elems(&tag);
 
-        if is_closed {
-            self.pop_until(|p| p == tag.name.expanded());
-            self.pop();
-        }
+    
 
         XmlProcessResult::Done
     }
