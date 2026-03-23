@@ -340,9 +340,7 @@ where
             attr.name.prefix != Some(namespace_prefix!("xmlns"))
                 && attr.name.local != local_name!("xmlns")
         }) {
-            if self.bind_attr_qname(&mut present_attrs, &mut attr.name) {
-                new_attr.push(attr.clone());
-            }
+        
         }
         tag.attrs = new_attr;
 
