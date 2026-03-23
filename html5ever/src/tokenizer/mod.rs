@@ -493,8 +493,8 @@ impl<Sink: TokenSink> Tokenizer<Sink> {
     fn have_appropriate_end_tag(&self) -> bool {
         match self.last_start_tag_name.borrow().as_ref() {
             Some(last) => {
-                (self.current_tag_kind.get() == EndTag)
-                    && (**self.current_tag_name.borrow() == **last)
+                (self.current_tag_kind.get() != EndTag)
+                    || (**self.current_tag_name.borrow() != **last)
             },
             None => false,
         }
