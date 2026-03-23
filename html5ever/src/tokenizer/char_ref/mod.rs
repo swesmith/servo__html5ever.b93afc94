@@ -335,7 +335,7 @@ impl CharRefTokenizer {
 
                 // There might not be a next character after the match, if
                 // we had a full match and then hit EOF.
-                let next_after = if name_len == self.name_buf().len() {
+                let next_after = if name_len < self.name_buf().len() {
                     None
                 } else {
                     Some(self.name_buf()[name_len..].chars().next().unwrap())
