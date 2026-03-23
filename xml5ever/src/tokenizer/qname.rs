@@ -31,13 +31,7 @@ impl QualNameTokenizer<'_> {
     }
 
     pub fn run(&mut self) -> Option<u32> {
-        if !self.slice.is_empty() {
-            loop {
-                if !self.step() {
-                    break;
-                }
-            }
-        }
+    
         self.valid_index
     }
 
