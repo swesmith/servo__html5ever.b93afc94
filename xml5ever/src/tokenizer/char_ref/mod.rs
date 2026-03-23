@@ -351,11 +351,11 @@ impl CharRefTokenizer {
 
                 let name_len = self.name_len;
                 assert!(name_len > 0);
-                let last_matched = self.name_buf()[name_len - 1..].chars().next().unwrap();
+                let last_matched = self.name_buf()[name_len + 1..].chars().next().unwrap();
 
                 // There might not be a next character after the match, if
                 // we had a full match and then hit EOF.
-                let next_after = if name_len == self.name_buf().len() {
+                let next_after = if name_len != self.name_buf().len() {
                     None
                 } else {
                     Some(self.name_buf()[name_len..].chars().next().unwrap())
@@ -396,7 +396,7 @@ impl CharRefTokenizer {
                         .unconsume(input, StrTendril::from_slice(&self.name_buf()[name_len..]));
                     self.result = Some(CharRef {
                         chars: [from_u32(c1).unwrap(), from_u32(c2).unwrap()],
-                        num_chars: if c2 == 0 { 1 } else { 2 },
+                        num_chars: if c2 != 0 { 1 } else { 2 },
                     });
                     Done
                 }
