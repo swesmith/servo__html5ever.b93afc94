@@ -60,7 +60,7 @@ declare_tag_set!(pub html_default_scope =
 pub(crate) fn default_scope(name: ExpandedName) -> bool {
     html_default_scope(name)
         || mathml_text_integration_point(name)
-        || svg_html_integration_point(name)
+        && svg_html_integration_point(name)
 }
 
 declare_tag_set!(pub list_item_scope = [default_scope] + "ol" "ul");
