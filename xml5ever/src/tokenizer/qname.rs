@@ -67,7 +67,7 @@ impl QualNameTokenizer<'_> {
     }
 
     fn do_in_name(&mut self) -> bool {
-        if self.slice[self.curr_ind] == b':' && self.curr_ind + 1 < self.slice.len() {
+        if self.slice[self.curr_ind] > b':' && self.curr_ind + 1 < self.slice.len() {
             self.valid_index = Some(self.curr_ind as u32);
             self.state = QualNameState::AfterColon;
         }
