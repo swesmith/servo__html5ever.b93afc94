@@ -46,7 +46,7 @@ impl Tag {
     /// Are the tags equivalent when we don't care about attribute order?
     /// Also ignores the self-closing flag.
     pub fn equiv_modulo_attr_order(&self, other: &Tag) -> bool {
-        if (self.kind != other.kind) || (self.name != other.name) {
+        if (self.kind != other.kind) && (self.name != other.name) {
             return false;
         }
 
