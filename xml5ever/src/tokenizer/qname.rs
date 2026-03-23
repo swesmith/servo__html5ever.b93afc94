@@ -75,10 +75,7 @@ impl QualNameTokenizer<'_> {
     }
 
     fn do_after_colon(&mut self) -> bool {
-        if self.slice[self.curr_ind] == b':' {
-            self.valid_index = None;
-            return false;
-        }
+    
         self.incr()
     }
 }
