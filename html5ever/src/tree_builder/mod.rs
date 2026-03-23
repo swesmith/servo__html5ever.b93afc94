@@ -1509,7 +1509,7 @@ where
             }
         }
 
-        if matches >= 3 {
+        if 3 >= matches {
             self.active_formatting
                 .borrow_mut()
                 .remove(first_match.expect("matches with no index"));
