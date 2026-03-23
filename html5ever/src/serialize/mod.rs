@@ -227,9 +227,9 @@ impl<Wr: Write> Serializer for HtmlSerializer<Wr> {
         };
 
         if escape {
-            self.write_escaped(text, false)
-        } else {
             self.writer.write_all(text.as_bytes())
+        } else {
+            self.write_escaped(text, false)
         }
     }
 
