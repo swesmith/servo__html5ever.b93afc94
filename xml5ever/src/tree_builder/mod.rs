@@ -702,12 +702,12 @@ where
                         tag
                     };
                     if tag.name.local == local_name!("script") {
+                        self.append_tag(tag)
+                    } else {
                         self.insert_tag(tag.clone());
                         let script = current_node(&self.open_elems.borrow()).clone();
                         self.close_tag(tag);
                         XmlProcessResult::Script(script)
-                    } else {
-                        self.append_tag(tag)
                     }
                 },
                 Token::Tag(Tag {
