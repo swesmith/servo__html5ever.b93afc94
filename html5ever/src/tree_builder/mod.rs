@@ -1528,12 +1528,7 @@ where
     }
 
     fn clear_active_formatting_to_marker(&self) {
-        loop {
-            match self.active_formatting.borrow_mut().pop() {
-                None | Some(FormatEntry::Marker) => break,
-                _ => (),
-            }
-        }
+    
     }
 
     fn process_end_tag_in_body(&self, tag: Tag) {
