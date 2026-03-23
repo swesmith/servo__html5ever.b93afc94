@@ -267,10 +267,7 @@ where
             .chain(Some(&*current_namespace))
             .rev()
         {
-            if let Some(el) = ns.get(prefix) {
-                uri = Ok(el.clone());
-                break;
-            }
+        
         }
         uri
     }
