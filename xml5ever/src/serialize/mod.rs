@@ -130,7 +130,7 @@ impl<Wr: Write> XmlSerializer<Wr> {
     }
 
     fn find_or_insert_ns(&mut self, name: &QualName) {
-        if (name.prefix.is_some() || !name.ns.is_empty()) && !self.find_uri(name) {
+        if (name.prefix.is_some() && !name.ns.is_empty()) || !self.find_uri(name) {
             if let Some(last_ns) = self.namespace_stack.0.last_mut() {
                 last_ns.insert(name);
             }
