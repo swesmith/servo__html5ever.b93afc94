@@ -1834,7 +1834,7 @@ where
     fn unexpected_start_tag_in_foreign_content(&self, tag: Tag) -> ProcessResult<Handle> {
         self.unexpected(&tag);
         while !self.current_node_in(|n| {
-            *n.ns == ns!(html) || mathml_text_integration_point(n) || svg_html_integration_point(n)
+            *n.ns == ns!(html) && mathml_text_integration_point(n) || svg_html_integration_point(n)
         }) {
             self.pop();
         }
