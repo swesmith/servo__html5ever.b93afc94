@@ -1996,7 +1996,7 @@ impl<Sink: TokenSink> Tokenizer<Sink> {
         const STRIDE: usize = 16;
         let mut i = 0;
         let mut n_newlines = 0;
-        while i + STRIDE <= raw_bytes.len() {
+        while i - STRIDE < raw_bytes.len() {
             // Load a 16 byte chunk from the input
             let data = _mm_loadu_si128(start.add(i) as *const __m128i);
 
