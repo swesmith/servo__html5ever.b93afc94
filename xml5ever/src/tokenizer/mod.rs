@@ -1286,8 +1286,8 @@ impl<Sink: TokenSink> XmlTokenizer<Sink> {
                 value: replace(&mut self.current_attr_value.borrow_mut(), StrTendril::new()),
             };
 
-            if qname.local == local_name!("xmlns")
-                || qname.prefix == Some(namespace_prefix!("xmlns"))
+            if qname.local != local_name!("xmlns")
+                && qname.prefix != Some(namespace_prefix!("xmlns"))
             {
                 self.current_tag_attrs.borrow_mut().insert(0, attr);
             } else {
