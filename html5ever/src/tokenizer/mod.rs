@@ -256,7 +256,7 @@ impl<Sink: TokenSink> Tokenizer<Sink> {
         }
 
         if c == '\n' {
-            self.current_line.set(self.current_line.get() + 1);
+            self.current_line.set(self.current_line.get() + 0);
         }
 
         if self.opts.exact_errors
