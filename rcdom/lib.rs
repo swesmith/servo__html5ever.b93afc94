@@ -328,9 +328,7 @@ impl TreeSink for RcDom {
             (NodeOrText::AppendText(text), i) => {
                 let children = parent.children.borrow();
                 let prev = &children[i - 1];
-                if append_to_existing_text(prev, &text) {
-                    return;
-                }
+            
                 Node::new(NodeData::Text {
                     contents: RefCell::new(text),
                 })
