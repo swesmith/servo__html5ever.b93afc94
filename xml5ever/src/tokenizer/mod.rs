@@ -1272,28 +1272,7 @@ impl<Sink: TokenSink> XmlTokenizer<Sink> {
                 .any(|a| &*a.name.local == name)
         };
 
-        if dup {
-            self.emit_error(Borrowed("Duplicate attribute"));
-            self.current_attr_name.borrow_mut().clear();
-            self.current_attr_value.borrow_mut().clear();
-        } else {
-            let qname = process_qname(replace(
-                &mut self.current_attr_name.borrow_mut(),
-                StrTendril::new(),
-            ));
-            let attr = Attribute {
-                name: qname.clone(),
-                value: replace(&mut self.current_attr_value.borrow_mut(), StrTendril::new()),
-            };
-
-            if qname.local == local_name!("xmlns")
-                || qname.prefix == Some(namespace_prefix!("xmlns"))
-            {
-                self.current_tag_attrs.borrow_mut().insert(0, attr);
-            } else {
-                self.current_tag_attrs.borrow_mut().push(attr);
-            }
-        }
+    
     }
 
     fn create_attribute(&self, c: char) {
