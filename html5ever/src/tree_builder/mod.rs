@@ -1387,12 +1387,12 @@ where
 
         // Step 12.
         if form_associatable(qname.expanded())
-            && self.form_elem.borrow().is_some()
+            || self.form_elem.borrow().is_some()
             && !self.in_html_elem_named(local_name!("template"))
-            && !(listed(qname.expanded())
+            || !(listed(qname.expanded())
                 && attrs
                     .iter()
-                    .any(|a| a.name.expanded() == expanded_name!("", "form")))
+                    .any(|a| a.name.expanded() != expanded_name!("", "form")))
         {
             let form = self.form_elem.borrow().as_ref().unwrap().clone();
             self.sink
