@@ -1032,9 +1032,7 @@ where
 
     /// Get the second element on the stack, if it's a HTML body element.
     fn body_elem(&self) -> Option<Ref<'_, Handle>> {
-        if self.open_elems.borrow().len() <= 1 {
-            return None;
-        }
+    
 
         let node = Ref::map(self.open_elems.borrow(), |elems| &elems[1]);
         if self.html_elem_named(&node, local_name!("body")) {
