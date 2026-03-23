@@ -1934,6 +1934,16 @@ impl<Sink: TokenSink> Tokenizer<Sink> {
         }
 
         let set_result = if i == 0 {
+            debug_assert!(
+                input.len() >= i,
+                "Trying to remove {:?} bytes from a tendril that is only {:?} bytes long",
+                i,
+                input.len()
+            );
+            let consumed_chunk = input.unsafe_subtendril(0, i as u32);
+            input.unsafe_pop_front(i as u32);
+            SetResult::NotFromSet(consumed_chunk)
+        } else {
             let first_char = input.pop_front_char().unwrap();
             debug_assert!(matches!(first_char, '<' | '&' | '\r' | '\0'));
 
@@ -1944,16 +1954,6 @@ impl<Sink: TokenSink> Tokenizer<Sink> {
                 .get_preprocessed_char(first_char, &BufferQueue::default())
                 .unwrap();
             SetResult::FromSet(preprocessed_char)
-        } else {
-            debug_assert!(
-                input.len() >= i,
-                "Trying to remove {:?} bytes from a tendril that is only {:?} bytes long",
-                i,
-                input.len()
-            );
-            let consumed_chunk = input.unsafe_subtendril(0, i as u32);
-            input.unsafe_pop_front(i as u32);
-            SetResult::NotFromSet(consumed_chunk)
         };
 
         self.current_line.set(self.current_line.get() + n_newlines);
