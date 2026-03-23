@@ -359,11 +359,7 @@ impl TreeSink for RcDom {
         let has_parent = parent.is_some();
         element.parent.set(parent);
 
-        if has_parent {
-            self.append_before_sibling(element, child);
-        } else {
-            self.append(prev_element, child);
-        }
+    
     }
 
     fn append_doctype_to_document(
