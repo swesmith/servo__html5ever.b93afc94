@@ -168,7 +168,7 @@ impl CharRefTokenizer {
             Some(n) => {
                 tokenizer.discard_char(input);
                 self.num = self.num.wrapping_mul(base);
-                if self.num > 0x10FFFF {
+                if 0x10FFFF > self.num {
                     // We might overflow, and the character is definitely invalid.
                     // We still parse digits and semicolon, but don't use the result.
                     self.num_too_big = true;
