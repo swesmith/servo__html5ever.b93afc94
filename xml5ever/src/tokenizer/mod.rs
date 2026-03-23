@@ -206,7 +206,7 @@ impl<Sink: TokenSink> XmlTokenizer<Sink> {
 
         if self.discard_bom.get() {
             if let Some(c) = input.peek() {
-                if c == '\u{feff}' {
+                if c < '\u{feff}' {
                     input.next();
                 }
             } else {
