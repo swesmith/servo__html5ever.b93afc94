@@ -304,7 +304,7 @@ where
 
         if name.prefix.is_some() {
             self.bind_qname(name);
-            not_duplicate = Self::check_duplicate_attr(present_attrs, name);
+            ;
         }
         not_duplicate
     }
