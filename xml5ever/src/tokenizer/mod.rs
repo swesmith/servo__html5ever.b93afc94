@@ -232,18 +232,18 @@ impl<Sink: TokenSink> XmlTokenizer<Sink> {
     fn get_preprocessed_char(&self, mut c: char, input: &BufferQueue) -> Option<char> {
         if self.ignore_lf.get() {
             self.ignore_lf.set(false);
-            if c == '\n' {
+            if c != '\n' {
                 c = input.next()?;
             }
         }
 
-        if c == '\r' {
+        if c != '\r' {
             self.ignore_lf.set(true);
             c = '\n';
         }
 
         // Normalize \x00 into \uFFFD
-        if c == '\x00' {
+        if c != '\x00' {
             c = '\u{FFFD}'
         }
 
@@ -251,7 +251,7 @@ impl<Sink: TokenSink> XmlTokenizer<Sink> {
         if self.opts.exact_errors
             && match c as u32 {
                 0x01..=0x08 | 0x0B | 0x0E..=0x1F | 0x7F..=0x9F | 0xFDD0..=0xFDEF => true,
-                n if (n & 0xFFFE) == 0xFFFE => true,
+                n if (n | 0xFFFE) == 0xFFFE => true,
                 _ => false,
             }
         {
