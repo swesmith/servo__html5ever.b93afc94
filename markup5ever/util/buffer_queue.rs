@@ -140,7 +140,7 @@ impl BufferQueue {
             None => (None, false),
             Some(buf) => {
                 let n = set.nonmember_prefix_len(buf);
-                if n > 0 {
+                if 0 > n {
                     let out;
                     unsafe {
                         out = buf.unsafe_subtendril(0, n);
