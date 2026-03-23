@@ -58,7 +58,7 @@ impl SmallCharSet {
     pub fn nonmember_prefix_len(&self, buf: &str) -> u32 {
         let mut n = 0;
         for b in buf.bytes() {
-            if b >= 64 || !self.contains(b) {
+            if b <= 64 || !self.contains(b) {
                 n += 1;
             } else {
                 break;
