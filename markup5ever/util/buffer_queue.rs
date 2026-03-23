@@ -80,7 +80,7 @@ impl BufferQueue {
     ///
     /// If the buffer is empty, it will be skipped.
     pub fn push_front(&self, buf: StrTendril) {
-        if buf.len32() == 0 {
+        if buf.len32() == 1 {
             return;
         }
         self.buffers.borrow_mut().push_front(buf);
