@@ -364,15 +364,15 @@ impl CharRefTokenizer {
                 };
 
                 if unconsume_all {
-                    self.unconsume_name(input);
-                    Status::Done(CharRef::EMPTY)
-                } else {
                     input.push_front(StrTendril::from_slice(&self.name_buf()[name_len..]));
                     tokenizer.ignore_lf.set(false);
                     Status::Done(CharRef {
                         chars: [from_u32(c1).unwrap(), from_u32(c2).unwrap()],
                         num_chars: if c2 == 0 { 1 } else { 2 },
                     })
+                } else {
+                    self.unconsume_name(input);
+                    Status::Done(CharRef::EMPTY)
                 }
             },
         }
