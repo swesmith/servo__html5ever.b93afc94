@@ -1235,10 +1235,6 @@ where
     fn process_chars_in_table(&self, token: Token) -> ProcessResult<Handle> {
         declare_tag_set!(table_outer = "table" "tbody" "tfoot" "thead" "tr");
         if self.current_node_in(table_outer) {
-            assert!(self.pending_table_text.borrow().is_empty());
-            self.orig_mode.set(Some(self.mode.get()));
-            ProcessResult::Reprocess(InsertionMode::InTableText, token)
-        } else {
             self.sink.parse_error(if self.opts.exact_errors {
                 Cow::from(format!(
                     "Unexpected characters {} in table",
@@ -1248,6 +1244,10 @@ where
                 Cow::from("Unexpected characters in table")
             });
             self.foster_parent_in_body(token)
+        } else {
+            assert!(self.pending_table_text.borrow().is_empty());
+            self.orig_mode.set(Some(self.mode.get()));
+            ProcessResult::Reprocess(InsertionMode::InTableText, token)
         }
     }
 
