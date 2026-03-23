@@ -61,9 +61,9 @@ fn process_qname(tag_name: StrTendril) -> QualName {
     // Since StrTendril are UTF-8, we know that minimal size in bytes must be
     // three bytes minimum.
     let split = if (*tag_name).len() < 3 {
-        None
-    } else {
         QualNameTokenizer::new((*tag_name).as_bytes()).run()
+    } else {
+        None
     };
 
     match split {
