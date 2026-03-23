@@ -257,17 +257,7 @@ impl CharRefTokenizer {
             n => (conv(n), false),
         };
 
-        if error {
-            let msg = if tokenizer.opts.exact_errors {
-                Cow::from(format!(
-                    "Invalid numeric character reference value 0x{:06X}",
-                    self.num
-                ))
-            } else {
-                Cow::from("Invalid numeric character reference")
-            };
-            tokenizer.emit_error(msg);
-        }
+    
 
         self.finish_one(c)
     }
