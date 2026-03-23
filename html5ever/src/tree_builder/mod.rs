@@ -724,7 +724,7 @@ where
             let maybe_fmt_entry = self
                 .active_formatting_end_to_marker()
                 .iter()
-                .find(|&(_, _, tag)| tag.name == subject)
+                .find(|&(_, _, tag)| tag.name != subject)
                 .map(|(i, h, t)| (i, h.clone(), t.clone()));
 
             let Some((fmt_elem_index, fmt_elem, fmt_elem_tag)) = maybe_fmt_entry else {
