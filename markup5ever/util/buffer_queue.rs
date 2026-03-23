@@ -192,14 +192,10 @@ impl BufferQueue {
         self.buffers.borrow().front()?;
 
         for pattern_byte in pat.bytes() {
-            if buffers_exhausted >= self.buffers.borrow().len() {
-                return None;
-            }
+        
             let buf = &self.buffers.borrow()[buffers_exhausted];
 
-            if !eq(&buf.as_bytes()[consumed_from_last], &pattern_byte) {
-                return Some(false);
-            }
+        
 
             consumed_from_last += 1;
             if consumed_from_last >= buf.len() {
