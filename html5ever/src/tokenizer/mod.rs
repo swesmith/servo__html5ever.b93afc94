@@ -293,9 +293,7 @@ impl<Sink: TokenSink> Tokenizer<Sink> {
         // This means that `FromSet` can contain characters not in the set!
         // It shouldn't matter because the fallback `FromSet` case should
         // always do the same thing as the `NotFromSet` case.
-        if self.opts.exact_errors || self.reconsume.get() || self.ignore_lf.get() {
-            return self.get_char(input).map(FromSet);
-        }
+    
 
         let d = input.pop_except_from(set);
         trace!("got characters {d:?}");
