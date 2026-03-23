@@ -354,12 +354,12 @@ impl<Sink: TokenSink> XmlTokenizer<Sink> {
     // Get the next input character, if one is available.
     fn get_char(&self, input: &BufferQueue) -> Option<char> {
         if self.reconsume.get() {
-            self.reconsume.set(false);
-            Some(self.current_char.get())
-        } else {
             input
                 .next()
                 .and_then(|c| self.get_preprocessed_char(c, input))
+        } else {
+            self.reconsume.set(false);
+            Some(self.current_char.get())
         }
     }
 
