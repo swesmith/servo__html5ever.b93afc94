@@ -427,30 +427,6 @@ impl CharRefTokenizer {
         tokenizer: &XmlTokenizer<Sink>,
         input: &BufferQueue,
     ) {
-        while self.result.is_none() {
-            match self.state {
-                Begin => drop(self.finish_none()),
-
-                Numeric(_) if !self.seen_digit => drop(self.unconsume_numeric(tokenizer, input)),
-
-                Numeric(_) | NumericSemicolon => {
-                    tokenizer.emit_error(Borrowed("EOF in numeric character reference"));
-                    self.finish_numeric(tokenizer);
-                },
-
-                Named => drop(self.finish_named(tokenizer, None, input)),
-
-                BogusName => {
-                    self.unconsume_name(tokenizer, input);
-                    self.finish_none();
-                },
-
-                Octothorpe => {
-                    tokenizer.unconsume(input, StrTendril::from_slice("#"));
-                    tokenizer.emit_error(Borrowed("EOF after '#' in character reference"));
-                    self.finish_none();
-                },
-            }
-        }
+    
     }
 }
