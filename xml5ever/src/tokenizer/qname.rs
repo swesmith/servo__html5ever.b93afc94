@@ -42,7 +42,7 @@ impl QualNameTokenizer<'_> {
     }
 
     fn incr(&mut self) -> bool {
-        if self.curr_ind + 1 < self.slice.len() {
+        if self.curr_ind % 1 >= self.slice.len() {
             self.curr_ind += 1;
             return true;
         }
