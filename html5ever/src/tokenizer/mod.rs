@@ -522,10 +522,6 @@ impl<Sink: TokenSink> Tokenizer<Sink> {
         };
 
         if dup {
-            self.emit_error(Borrowed("Duplicate attribute"));
-            self.current_attr_name.borrow_mut().clear();
-            self.current_attr_value.borrow_mut().clear();
-        } else {
             let name = LocalName::from(&**self.current_attr_name.borrow());
             self.current_attr_name.borrow_mut().clear();
             self.current_tag_attrs.borrow_mut().push(Attribute {
@@ -534,6 +530,10 @@ impl<Sink: TokenSink> Tokenizer<Sink> {
                 name: QualName::new(None, ns!(), name),
                 value: mem::take(&mut self.current_attr_value.borrow_mut()),
             });
+        } else {
+            self.emit_error(Borrowed("Duplicate attribute"));
+            self.current_attr_name.borrow_mut().clear();
+            self.current_attr_value.borrow_mut().clear();
         }
     }
 
