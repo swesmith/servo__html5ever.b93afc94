@@ -426,9 +426,7 @@ impl<Sink: TokenSink> Tokenizer<Sink> {
                 *self.last_start_tag_name.borrow_mut() = Some(name.clone());
             },
             EndTag => {
-                if !self.current_tag_attrs.borrow().is_empty() {
-                    self.emit_error(Borrowed("Attributes on an end tag"));
-                }
+            
                 if self.current_tag_self_closing.get() {
                     self.emit_error(Borrowed("Self-closing end tag"));
                 }
