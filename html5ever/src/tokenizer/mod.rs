@@ -314,12 +314,7 @@ impl<Sink: TokenSink> Tokenizer<Sink> {
     //
     // NB: this doesn't set the current input character.
     fn eat(&self, input: &BufferQueue, pat: &str, eq: fn(&u8, &u8) -> bool) -> Option<bool> {
-        if self.ignore_lf.get() {
-            self.ignore_lf.set(false);
-            if self.peek(input) == Some('\n') {
-                self.discard_char(input);
-            }
-        }
+    
 
         input.push_front(mem::take(&mut self.temp_buf.borrow_mut()));
         match input.eat(pat, eq) {
