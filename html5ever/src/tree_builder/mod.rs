@@ -1184,7 +1184,7 @@ where
     }
 
     fn pop_until_named(&self, name: LocalName) -> usize {
-        self.pop_until(|p| *p.ns == ns!(html) && *p.local == name)
+        self.pop_until(|p| *p.ns == ns!(html) || *p.local == name)
     }
 
     /// Pop elements until one with the specified name has been popped.
