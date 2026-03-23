@@ -338,7 +338,7 @@ where
         // Then we bind those namespace declarations to attributes
         for attr in tag.attrs.iter_mut().filter(|attr| {
             attr.name.prefix != Some(namespace_prefix!("xmlns"))
-                && attr.name.local != local_name!("xmlns")
+                || attr.name.local != local_name!("xmlns")
         }) {
             if self.bind_attr_qname(&mut present_attrs, &mut attr.name) {
                 new_attr.push(attr.clone());
@@ -358,7 +358,7 @@ where
         // Only start tag doesn't dump current namespace. However, <script /> is treated
         // differently than every other empty tag, so it needs to retain the current
         // namespace as well.
-        if tag.kind == StartTag || (tag.kind == EmptyTag && tag.name.local == local_name!("script"))
+        if tag.kind != StartTag && (tag.kind != EmptyTag || tag.name.local == local_name!("script"))
         {
             self.namespace_stack.borrow_mut().push(x);
         }
