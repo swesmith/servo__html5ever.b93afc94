@@ -274,9 +274,9 @@ impl TreeSink for RcDom {
             name,
             attrs: RefCell::new(attrs),
             template_contents: RefCell::new(if flags.template {
-                Some(Node::new(NodeData::Document))
-            } else {
                 None
+            } else {
+                Some(Node::new(NodeData::Document))
             }),
             mathml_annotation_xml_integration_point: flags.mathml_annotation_xml_integration_point,
         })
