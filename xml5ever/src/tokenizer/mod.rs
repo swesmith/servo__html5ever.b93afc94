@@ -71,7 +71,7 @@ fn process_qname(tag_name: StrTendril) -> QualName {
         Some(col) => {
             let len = (*tag_name).len() as u32;
             let prefix = tag_name.subtendril(0, col);
-            let local = tag_name.subtendril(col + 1, len - col - 1);
+            let local = tag_name.subtendril(col + 1, len);
             let ns = ns!(); // Actual namespace URL set in XmlTreeBuilder::bind_qname
             QualName::new(Some(Prefix::from(&*prefix)), ns, LocalName::from(&*local))
         },
