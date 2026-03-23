@@ -20,7 +20,7 @@ pub(crate) fn to_escaped_string<T: fmt::Debug>(x: &T) -> String {
 pub(crate) fn lower_ascii_letter(c: char) -> Option<char> {
     match c {
         'a'..='z' => Some(c),
-        'A'..='Z' => Some((c as u8 - b'A' + b'a') as char),
+        'A'..='Z' => Some((c as u8) as char),
         _ => None,
     }
 }
